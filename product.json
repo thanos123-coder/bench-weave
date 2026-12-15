@@ -1,0 +1,33 @@
+{
+  "name": "Bench Weave",
+  "slug": "bench-weave",
+  "job": "Help a club decide which volunteers to cross-train first by simulating each key role holder’s departure under a fixed training budget.",
+  "category": "Community operations",
+  "color": "#275898",
+  "tint": "#e4effe",
+  "story": "As a club secretary preparing for committee turnover, use your role list and volunteer training offers to choose what to teach this month. If only Jo can produce a newsletter, teaching Rae in two hours removes that gap when Jo leaves.",
+  "tables": {
+    "settings": "One row with hours, the whole training hours available across the club.",
+    "skills": "Use one row per member and role pair. Provide a member alias, a role label, a trained boolean and hoursNeeded. Enter zero for trained members and positive whole hours for willing learners. Omit unavailable pairings."
+  },
+  "method": "Build the current set of role holders. For each possible single member departure, count roles left without a holder. Try each affordable training offer and count the gaps it closes across all departures. Select the greatest reduction per hour, breaking ties by total reduction, then input order. Recompute after each selection and stop when no affordable offer helps. Limit the exercise to 200 pairs.",
+  "handoff": "Review training in the proposed order with each trainee. Compare before and after counts in departures and check gaps for outstanding role names. Increase hours to see which additional backups become possible.",
+  "limits": "The greedy sequence can miss a stronger combination. One member may cover multiple duties. Test simultaneous commitments separately.",
+  "checks": "A second trained holder eliminates the sole-holder gap. A three-hour offer under a two-hour budget stays unselected and leaves the gap visible.",
+  "pilot": "Replay the previous committee change and compare uncovered duties and training hours with the handover you used.",
+  "review": {
+    "change": "Added a list of uncovered duties for every possible single departure under the maximum coverage plan.",
+    "guide": "Use maximumDepartures to compare gap counts. Check uncoveredRoles even when gapChange is zero because the duties at risk can change.",
+    "test": "In a four-member team, training C in Bookings leaves Admin uncovered when A departs. Across the four departures the maximum plan leaves three gaps.",
+    "limit": "Roles separated by a vertical bar are uncovered in the same departure case. Simultaneous departures are outside this calculation."
+  },
+  "upgrade": {
+    "table": "budgetPlans",
+    "title": "Compare two training plans",
+    "guide": "Compare gaps prevented by the per-hour ranking and the maximum coverage plan. Use courseChanges to see which courses to keep, remove or add for the second plan.",
+    "example": "With two hours, both plans teach Rae the newsletter and prevent one gap. With four volunteers, a one-hour backup can lose to a four-hour course covering a vacant role in three departure scenarios.",
+    "change": "Added an exact training allocation under the hour budget and a list of changes from the per-hour plan.",
+    "limit": "The comparison counts each single departure equally and assumes one person can cover multiple duties."
+  },
+  "tip": "Backup options show the cheapest willing learner for each departure separately. The same training may help several cases, so avoid adding those hours twice."
+}

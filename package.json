@@ -1,0 +1,19 @@
+{
+  "name": "bench-weave",
+  "version": "0.2.0",
+  "description": "Help a club decide which volunteers to cross-train first by simulating each key role holder’s departure under a fixed training budget.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "bench-weave": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "title": "Kai learns bookings faster",
+  "note": "Shorten Kai’s training to one hour. Hall bookings gains a backup first, leaving just one hour for the two-hour Newsletter training.",
+  "input": {
+    "settings": [
+      {
+        "hours": 2
+      }
+    ],
+    "skills": [
+      {
+        "member": "Jo",
+        "role": "Newsletter",
+        "trained": true,
+        "hoursNeeded": 0
+      },
+      {
+        "member": "Rae",
+        "role": "Newsletter",
+        "trained": false,
+        "hoursNeeded": 2
+      },
+      {
+        "member": "Rae",
+        "role": "Hall bookings",
+        "trained": true,
+        "hoursNeeded": 0
+      },
+      {
+        "member": "Kai",
+        "role": "Hall bookings",
+        "trained": false,
+        "hoursNeeded": 1
+      },
+      {
+        "member": "Kai",
+        "role": "Membership",
+        "trained": true,
+        "hoursNeeded": 0
+      },
+      {
+        "member": "Jo",
+        "role": "Membership",
+        "trained": true,
+        "hoursNeeded": 0
+      }
+    ]
+  },
+  "table": "training",
+  "expected": [
+    {
+      "step": 1,
+      "member": "Kai",
+      "role": "Hall bookings",
+      "hoursNeeded": 1,
+      "prevented": 1,
+      "hoursLeft": 1
+    }
+  ]
+}

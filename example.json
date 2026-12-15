@@ -1,0 +1,45 @@
+{
+  "settings": [
+    {
+      "hours": 2
+    }
+  ],
+  "skills": [
+    {
+      "member": "Jo",
+      "role": "Newsletter",
+      "trained": true,
+      "hoursNeeded": 0
+    },
+    {
+      "member": "Rae",
+      "role": "Newsletter",
+      "trained": false,
+      "hoursNeeded": 2
+    },
+    {
+      "member": "Rae",
+      "role": "Hall bookings",
+      "trained": true,
+      "hoursNeeded": 0
+    },
+    {
+      "member": "Kai",
+      "role": "Hall bookings",
+      "trained": false,
+      "hoursNeeded": 3
+    },
+    {
+      "member": "Kai",
+      "role": "Membership",
+      "trained": true,
+      "hoursNeeded": 0
+    },
+    {
+      "member": "Jo",
+      "role": "Membership",
+      "trained": true,
+      "hoursNeeded": 0
+    }
+  ]
+}
